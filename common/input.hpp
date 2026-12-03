@@ -18,4 +18,15 @@ namespace advent_code{
         }
         return input;
     }
+
+    inline std::string read_input_string(const std::string& filename){
+        std::ifstream file(filename);
+        if(!file){
+            throw std::runtime_error("cannot open the input file");
+        }
+        return std::string(
+            std::istreambuf_iterator<char>(file),
+            std::istreambuf_iterator<char>()
+        );
+    }
 }
